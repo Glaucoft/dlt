@@ -1,0 +1,45 @@
+-- Cria o ambiente isolado
+python -m venv venv
+
+-- Ativa o ambiente
+cmd
+.\venv\Scripts\activate
+
+pip install dlt
+
+uv add "dlt[workspace]"
+
+uv run dlt init dlthub:open_library duckdb
+
+
+----------------------------------------------------------------------------------------------
+----------------------------- H O M E W O R K ------------------------------------------------
+----------------------------------------------------------------------------------------------
+SELECT COUNT(*) -- 27.810.352
+FROM nyc_taxi.trips;
+
+-- Question 1. What is the start date and end date of the dataset? (1 point)
+SELECT 
+    MIN(Trip_Pickup_DateTime),
+    MAX(Trip_Pickup_DateTime)
+FROM nyc_taxi.trips;
+
+2009-06-01 to 2009-07-01
+
+-- Question 2. What proportion of trips are paid with credit card? (1 point)
+SELECT 
+    COUNT(*) AS total_trips,
+    SUM(CASE WHEN Payment_Type = 'Credit' THEN 1 ELSE 0 END) AS credit_trips,
+    ROUND(
+        SUM(CASE WHEN Payment_Type = 'Credit' THEN 1 ELSE 0 END) * 100.0 / COUNT(*),
+        2
+    ) AS pct_credit
+FROM nyc_taxi.trips;
+
+27810352	7025987	25,26
+
+-- Question 3. What is the total amount of money generated in tips? (1 point)
+SELECT CAST(SUM(Tip_Amt) AS DECIMAL(18,2)) AS total_tips
+FROM nyc_taxi.trips;
+
+$6,063.41
